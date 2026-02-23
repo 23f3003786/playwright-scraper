@@ -1,0 +1,20 @@
+name: Scrape Table Sums
+
+on: [push, workflow_dispatch]  # Runs on push or manually
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js (23f3003786@ds.study.iitm.ac.in)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      
+      - name: Install dependencies
+        run: npm install playwright
+      
+      - name: Scrape and sum tables
+        run: npm run scrape
