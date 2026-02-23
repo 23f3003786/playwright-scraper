@@ -11,10 +11,9 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: 20
-        cache: 'npm'
     
-    - name: Install npm dependencies
-      run: npm ci
+    - name: Install Playwright directly
+      run: npm install playwright
     
     - name: Install Playwright browsers
       run: npx playwright install --with-deps
