@@ -1,20 +1,23 @@
-name: Scrape Table Sums
-
-on: [push, workflow_dispatch]  # Runs on push or manually
+name: TDS Table Scraper
+on: [push, workflow_dispatch]
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node.js (23f3003786@ds.study.iitm.ac.in)
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      
-      - name: Install dependencies
-        run: npm install playwright
-      
-      - name: Scrape and sum tables
-        run: npm run scrape
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js (23f3003786@ds.study.iitm.ac.in)
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: 'npm'
+    
+    - name: Install npm dependencies
+      run: npm ci
+    
+    - name: Install Playwright browsers
+      run: npx playwright install --with-deps
+    
+    - name: Run scraper
+      run: node scrape.js
